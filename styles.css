@@ -140,3 +140,220 @@ h1 {
 
 .tab:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; border-radius: 12px; }
 .tab-add:focus-visible { outline-offset: 3px; border-radius: 50%; }
+
+/* ---------- Shared pieces added in milestone 2 ---------- */
+
+[hidden] { display: none !important; }
+
+.screen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.icon-button {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.icon-button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.button {
+  appearance: none;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 25px;
+  margin-top: 20px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.button:active { opacity: 0.8; }
+.button:disabled { opacity: 0.35; }
+.button-wide { display: block; width: 100%; margin-top: 12px; }
+.button-quiet { background: transparent; color: var(--ink); border-color: var(--line); }
+.button-danger { background: transparent; color: #a3312a; border-color: transparent; }
+
+/* Chips: small rounded buttons for filters and the category picker. */
+.chips {
+  display: flex;
+  gap: 8px;
+  margin: 16px -24px 0;
+  padding: 0 24px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chips-wrap { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
+
+.chip {
+  appearance: none;
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.label {
+  margin: 20px 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.notice {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #efe7db;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* ---------- Add item ---------- */
+
+/* The neutral tile a cutout sits on. */
+.preview {
+  margin-top: 20px;
+  aspect-ratio: 1;
+  max-height: 46vh;
+  width: 100%;
+  background: #ece5da;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 16px;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 20px;
+  border: 3px solid var(--line);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+progress {
+  width: 200px;
+  height: 6px;
+  margin: 4px 0 16px;
+  accent-color: var(--ink);
+}
+
+/* ---------- Closet grid ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.grid-item {
+  appearance: none;
+  border: 0;
+  padding: 8px;
+  aspect-ratio: 1;
+  background: #ece5da;
+  border-radius: 14px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ---------- Item detail panel ---------- */
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(43, 38, 34, 0.45);
+  display: flex;
+  align-items: flex-end;
+}
+
+.sheet {
+  width: 100%;
+  background: var(--bg);
+  border-radius: 24px 24px 0 0;
+  padding: 4px 24px calc(env(safe-area-inset-bottom) + 20px);
+}
+
+.sheet .preview { max-height: 52vh; }
+
+.sheet-category {
+  margin: 16px 0 4px;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- Settings ---------- */
+
+.card {
+  margin-top: 20px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.card-title { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+.card-text { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
