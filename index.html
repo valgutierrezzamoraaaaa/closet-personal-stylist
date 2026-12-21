@@ -20,11 +20,28 @@
   <link rel="icon" type="image/png" href="icons/icon-192.png">
 
   <link rel="stylesheet" href="styles.css">
+
+  <!-- An import map tells the browser where to download a library when code asks for it
+       by name. The background remover asks for "onnxruntime-web", the engine that runs
+       its AI model. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "onnxruntime-web": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/ort.bundle.min.mjs",
+        "onnxruntime-web/webgpu": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/ort.webgpu.bundle.min.mjs"
+      }
+    }
+  </script>
 </head>
 <body>
   <main id="screens">
     <section class="screen" id="screen-today" data-screen="today">
-      <h1>Today</h1>
+      <header class="screen-header">
+        <h1>Today</h1>
+        <button class="icon-button" id="open-settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/></svg>
+        </button>
+      </header>
       <div class="placeholder">
         <p class="placeholder-title">Nothing here yet</p>
         <p>The weather and your outfit ideas will show up here.</p>
@@ -33,17 +50,44 @@
 
     <section class="screen" id="screen-closet" data-screen="closet" hidden>
       <h1>Closet</h1>
-      <div class="placeholder">
-        <p class="placeholder-title">Your closet is empty</p>
-        <p>Your clothes will appear here as a grid of photos.</p>
+      <!-- Filter chips and the grid are filled in by app.js -->
+      <div class="chips" id="closet-filters" role="group" aria-label="Filter by category"></div>
+      <div class="grid" id="closet-grid"></div>
+      <div class="placeholder" id="closet-empty" hidden>
+        <p class="placeholder-title" id="closet-empty-title">Your closet is empty</p>
+        <p id="closet-empty-text">Tap the + button to add your first piece.</p>
       </div>
     </section>
 
     <section class="screen" id="screen-add" data-screen="add" hidden>
       <h1>Add item</h1>
-      <div class="placeholder">
-        <p class="placeholder-title">Coming soon</p>
-        <p>You will take or choose a photo of a piece of clothing here.</p>
+
+      <!-- Hidden picker. On iPhone it offers Photo Library, Take Photo, or Choose File. -->
+      <input type="file" id="photo-input" accept="image/*" hidden>
+
+      <!-- Step 1: choose a photo -->
+      <div class="placeholder" id="add-start">
+        <p class="placeholder-title">Add a piece of clothing</p>
+        <p>Lay it flat or hang it against a plain background for the cleanest cutout.</p>
+        <button class="button" id="choose-photo">Take or choose a photo</button>
+      </div>
+
+      <!-- Step 2: wait while the background is removed -->
+      <div class="placeholder" id="add-working" hidden aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="placeholder-title" id="working-text">Working…</p>
+        <progress id="working-progress" max="1" value="0" hidden></progress>
+        <p>The first time takes a minute or two because the cutout model has to download. After that it is much faster.</p>
+      </div>
+
+      <!-- Step 3: check the cutout, pick a category, save -->
+      <div id="add-review" hidden>
+        <div class="preview"><img id="preview-image" alt="Cutout preview"></div>
+        <p class="notice" id="review-notice" hidden></p>
+        <p class="label">Category</p>
+        <div class="chips chips-wrap" id="category-picker" role="group" aria-label="Category"></div>
+        <button class="button button-wide" id="save-item">Save to closet</button>
+        <button class="button button-wide button-quiet" id="retake">Use a different photo</button>
       </div>
     </section>
 
@@ -62,7 +106,42 @@
         <p>Your week, with the forecast and an outfit for each day, will show here.</p>
       </div>
     </section>
+
+    <!-- Settings has no tab; it opens from the profile icon on Today. -->
+    <section class="screen" id="screen-settings" data-screen="settings" hidden>
+      <header class="screen-header">
+        <h1>Settings</h1>
+        <button class="icon-button" id="close-settings" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+
+      <div class="card">
+        <p class="card-title">Back up closet</p>
+        <p class="card-text">Saves your whole closet as one file. Choose "Save to Files" and pick iCloud Drive to keep it safe. <span id="item-count"></span></p>
+        <button class="button button-wide" id="backup">Back up closet</button>
+      </div>
+
+      <div class="card">
+        <p class="card-title">Restore closet</p>
+        <p class="card-text">Loads a backup file back in. Items already in your closet are kept.</p>
+        <button class="button button-wide button-quiet" id="restore">Restore closet</button>
+        <input type="file" id="restore-input" accept=".json,application/json" hidden>
+      </div>
+
+      <p class="notice" id="settings-message" hidden aria-live="polite"></p>
+    </section>
   </main>
+
+  <!-- Item detail: a panel that slides over the closet when an item is tapped. -->
+  <div class="sheet-backdrop" id="item-sheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Item">
+      <div class="preview"><img id="sheet-image" alt=""></div>
+      <p class="sheet-category" id="sheet-category"></p>
+      <button class="button button-wide button-quiet" id="sheet-close">Close</button>
+      <button class="button button-wide button-danger" id="sheet-delete">Delete item</button>
+    </div>
+  </div>
 
   <nav class="tabbar" aria-label="Main">
     <button class="tab" data-target="today" aria-current="page">
@@ -86,6 +165,7 @@
     </button>
   </nav>
 
-  <script src="app.js"></script>
+  <!-- type="module" lets app.js load code from the other .js files -->
+  <script type="module" src="app.js"></script>
 </body>
 </html>
