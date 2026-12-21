@@ -1,0 +1,142 @@
+/* Colors and sizes used across the app live here so they are easy to change. */
+:root {
+  --bg: #f6f1ea;          /* warm neutral page background */
+  --surface: #fffdfa;     /* tab bar and cards */
+  --ink: #2b2622;         /* main text */
+  --muted: #8a7f75;       /* secondary text, inactive tabs */
+  --line: #e8dfd3;        /* hairlines */
+  --accent: #2b2622;      /* the + button */
+  --tabbar-height: 64px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  /* Stops the whole page from bouncing; only the screen area scrolls. */
+  overflow: hidden;
+}
+
+/* ---------- Screens ---------- */
+
+#screens {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  /* env(safe-area-inset-*) is the space taken by the notch and home bar. */
+  padding: calc(env(safe-area-inset-top) + 28px) 24px
+           calc(env(safe-area-inset-bottom) + var(--tabbar-height) + 48px);
+}
+
+.screen[hidden] { display: none; }
+
+.screen {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 64px 16px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.placeholder p { margin: 0; max-width: 26ch; }
+
+.placeholder-title {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px !important;
+}
+
+/* ---------- Bottom tab bar ---------- */
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  height: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+  padding: 0 8px env(safe-area-inset-bottom);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.tab {
+  appearance: none;
+  border: 0;
+  background: none;
+  height: var(--tabbar-height);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* no double-tap zoom delay */
+}
+
+.tab svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tab[aria-current="page"] { color: var(--ink); }
+
+/* The center + button: a raised circle. */
+.tab-add {
+  justify-self: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--surface);
+  transform: translateY(-10px);
+  box-shadow: 0 6px 16px rgba(43, 38, 34, 0.22);
+}
+
+.tab-add svg { width: 26px; height: 26px; stroke-width: 2; }
+.tab-add[aria-current="page"] { color: var(--surface); background: #4a413a; }
+.tab-add:active { transform: translateY(-10px) scale(0.95); }
+
+.tab:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; border-radius: 12px; }
+.tab-add:focus-visible { outline-offset: 3px; border-radius: 50%; }
